@@ -170,8 +170,14 @@ function setLang(lang) {
   });
   const btnEs = document.getElementById("btn-es");
   const btnEn = document.getElementById("btn-en");
-  if (btnEs) btnEs.classList.toggle("on", lang === "es");
-  if (btnEn) btnEn.classList.toggle("on", lang === "en");
+  if (btnEs) {
+    btnEs.classList.toggle("on", lang === "es");
+    btnEs.setAttribute("aria-pressed", String(lang === "es"));
+  }
+  if (btnEn) {
+    btnEn.classList.toggle("on", lang === "en");
+    btnEn.setAttribute("aria-pressed", String(lang === "en"));
+  }
   if (T[lang]["doc.title"]) document.title = T[lang]["doc.title"];
   const desc = T[lang]["doc.desc"];
   if (desc) {
